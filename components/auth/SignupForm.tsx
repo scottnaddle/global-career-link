@@ -4,6 +4,13 @@ import { useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 import { useRouter } from 'next/navigation'
 
+const NATIONALITIES = [
+  '대한민국', '미국', '일본', '중국', '베트남', '인도네시아',
+  '태국', '필리핀', '말레이시아', '싱가포르', '인도',
+  '영국', '독일', '프랑스', '호주', '캐나다', '브라질',
+  '멕시코', 'UAE', '사우디아라비아', '기타'
+]
+
 export default function SignupForm() {
   const [formData, setFormData] = useState({
     email: '',
@@ -12,6 +19,7 @@ export default function SignupForm() {
     name: '',
     userType: 'individual' as 'individual' | 'corporate',
     phone: '',
+    nationality: '',
     // 기업회원 추가 필드
     companyName: '',
     businessNumber: '',
@@ -19,7 +27,7 @@ export default function SignupForm() {
   })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  
+
   const { signUp } = useAuth()
   const router = useRouter()
 
@@ -51,11 +59,12 @@ export default function SignupForm() {
       await signUp(formData.email, formData.password, {
         name: formData.name,
         user_type: formData.userType,
-        phone: formData.phone
+        phone: formData.phone,
+        nationality: formData.nationality || undefined
       })
-      
-      alert('회원가입이 완료되었습니다. 이메일 인증을 완료해주세요.')
-      router.push('/auth/login')
+
+      alert('회원가입이 완료되었습니다. 이메일 인증을 완료해주세요.\n인증 후 프로필 정보를 입력해주세요.')
+      router.push('/profile')
     } catch (error: any) {
       setError(error.message)
     } finally {
@@ -78,14 +87,14 @@ export default function SignupForm() {
             required
             disabled={loading}
           >
-            <option value="individual">개인회원 (SW기술자)</option>
-            <option value="corporate">기업회원</option>
+            <option value="individual">개인회원 (해외사업 전문가)</option>
+            <option value="corporate">기업회원 (해외사업 기업)</option>
           </select>
         </div>
 
         <div className="form-group">
           <label htmlFor="email" className="form-label">
-            이메일 주소
+            이메일 주소 <span className="text-red-500">*</span>
           </label>
           <input
             type="email"
@@ -102,24 +111,24 @@ export default function SignupForm() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="form-group">
             <label htmlFor="password" className="form-label">
-              비밀번호
+              비밀번호 <span className="text-red-500">*</span>
             </label>
             <input
               type="password"
               name="password"
               className="form-input"
-              placeholder="8자 이상 입력하세요"
+              placeholder="6자 이상 입력하세요"
               value={formData.password}
               onChange={handleChange}
               required
               disabled={loading}
-              minLength={8}
+              minLength={6}
             />
           </div>
 
           <div className="form-group">
             <label htmlFor="confirmPassword" className="form-label">
-              비밀번호 확인
+              비밀번호 확인 <span className="text-red-500">*</span>
             </label>
             <input
               type="password"
@@ -137,7 +146,7 @@ export default function SignupForm() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="form-group">
             <label htmlFor="name" className="form-label">
-              {formData.userType === 'individual' ? '이름' : '담당자명'}
+              {formData.userType === 'individual' ? '이름' : '담당자명'} <span className="text-red-500">*</span>
             </label>
             <input
               type="text"
@@ -167,11 +176,29 @@ export default function SignupForm() {
           </div>
         </div>
 
+        <div className="form-group">
+          <label htmlFor="nationality" className="form-label">
+            국적
+          </label>
+          <select
+            name="nationality"
+            className="form-input"
+            value={formData.nationality}
+            onChange={handleChange}
+            disabled={loading}
+          >
+            <option value="">국적을 선택하세요</option>
+            {NATIONALITIES.map((nat) => (
+              <option key={nat} value={nat}>{nat}</option>
+            ))}
+          </select>
+        </div>
+
         {/* 기업회원 추가 필드 */}
         {formData.userType === 'corporate' && (
           <div className="space-y-4 border-t pt-6">
             <h3 className="text-lg font-medium text-gray-900">기업 정보</h3>
-            
+
             <div className="form-group">
               <label htmlFor="companyName" className="form-label">
                 회사명 <span className="text-red-500">*</span>
@@ -229,8 +256,8 @@ export default function SignupForm() {
         )}
 
         <div className="form-group">
-          <button 
-            type="submit" 
+          <button
+            type="submit"
             disabled={loading}
             className="btn-primary w-full flex items-center justify-center"
           >

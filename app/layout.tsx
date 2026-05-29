@@ -7,26 +7,26 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   metadataBase: new URL('https://career.sw.or.kr'),
   title: {
-    default: 'SW기술자 경력관리시스템',
-    template: '%s | SW기술자 경력관리시스템'
+    default: 'Global Career Link | 해외사업 전문가 경력 인증',
+    template: '%s | Global Career Link'
   },
-  description: 'SW기술자의 경력을 체계적으로 관리하고 확인하는 시스템입니다. 경력등록, 확인서 발급, 경력 관리 서비스를 제공합니다.',
-  keywords: ['SW기술자', '경력관리', '경력확인', '소프트웨어', '경력등록', '확인서발급', '한국소프트웨어산업협회'],
-  authors: [{ name: '한국소프트웨어산업협회' }],
-  creator: '한국소프트웨어산업협회',
-  publisher: '한국소프트웨어산업협회',
+  description: '해외사업 전문가의 경력을 AI로 분석하고 인증하는 글로벌 경력 관리 플랫폼입니다. 경력 등록, AI 역량 분석, 인증서 발급 서비스를 제공합니다.',
+  keywords: ['해외사업', '전문가', '경력관리', '경력인증', '글로벌', '수출', '해외진출', 'AI 역량분석', '경력확인'],
+  authors: [{ name: 'Global Career Link' }],
+  creator: 'Global Career Link',
+  publisher: 'Global Career Link',
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
     url: 'https://career.sw.or.kr',
-    siteName: 'SW기술자 경력관리시스템',
-    title: 'SW기술자 경력관리시스템',
-    description: 'SW기술자의 경력을 체계적으로 관리하고 확인하는 시스템입니다.',
+    siteName: 'Global Career Link',
+    title: 'Global Career Link | 해외사업 전문가 경력 인증',
+    description: '해외사업 전문가의 경력을 AI로 분석하고 인증하는 글로벌 경력 관리 플랫폼입니다.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SW기술자 경력관리시스템',
-    description: 'SW기술자의 경력을 체계적으로 관리하고 확인하는 시스템입니다.',
+    title: 'Global Career Link | 해외사업 전문가 경력 인증',
+    description: '해외사업 전문가의 경력을 AI로 분석하고 인증하는 글로벌 경력 관리 플랫폼입니다.',
   },
   robots: {
     index: true,

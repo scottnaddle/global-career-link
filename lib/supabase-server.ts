@@ -3,5 +3,10 @@ import { cookies } from 'next/headers'
 import { Database } from '@/types/supabase'
 
 export const createSupabaseServerClient = () => {
-  return createServerComponentClient<Database>({ cookies })
+  try {
+    return createServerComponentClient<Database>({ cookies })
+  } catch (error) {
+    console.error('Failed to create Supabase server client:', error)
+    return null
+  }
 }

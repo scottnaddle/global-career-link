@@ -60,7 +60,27 @@ export function SidebarMenu({ items }: SidebarMenuProps) {
   )
 }
 
-// 경력확인 사이드바
+// 해외사업 전문가 사이드바 (Global Career Link)
+export function GlobalCareerSidebar() {
+  const items = [
+    { label: '역량 분석 대시보드', href: '/dashboard', icon: '📊' },
+    { label: '경력 등록', href: '/career/register', icon: '➕' },
+    { label: '경력 관리', href: '/career/manage', icon: '📋' },
+    { label: '경력 인증서', href: '/career/certificate', icon: '📄' },
+    { label: '커리어 로드맵', href: '/career/roadmap', icon: '🗺️' },
+    { label: 'AI 컨설팅', href: '/consulting', icon: '🤖' },
+    { label: '취업정보', href: '/news', icon: '📰' },
+    { label: '고객센터', href: '/help', icon: '💬' },
+  ]
+
+  return (
+    <Sidebar title="Global Career Link">
+      <SidebarMenu items={items} />
+    </Sidebar>
+  )
+}
+
+// 경력확인 사이드바 (기존 유지)
 export function CareerSidebar() {
   const items = [
     { label: '개인 대시보드', href: '/career/dashboard', icon: '📊' },

@@ -15,6 +15,7 @@ export interface Database {
           user_type: 'individual' | 'corporate'
           name: string
           phone: string | null
+          nationality: string | null
           birth_date: string | null
           gender: 'M' | 'F' | null
           resident_number: string | null
@@ -25,6 +26,14 @@ export interface Database {
           company_address: string | null
           representative_name: string | null
           company_size: 'large' | 'medium' | 'small' | 'startup' | null
+          // 해외사업 전문가 확장 필드
+          linkedin_url: string | null
+          portfolio_url: string | null
+          available_for_consulting: boolean | null
+          preferred_regions: string[] | null
+          preferred_industries: string[] | null
+          total_overseas_months: number | null
+          avatar_url: string | null
           email_verified: boolean
           phone_verified: boolean
           status: 'active' | 'inactive' | 'suspended'
@@ -36,6 +45,7 @@ export interface Database {
           user_type?: 'individual' | 'corporate'
           name: string
           phone?: string | null
+          nationality?: string | null
           birth_date?: string | null
           gender?: 'M' | 'F' | null
           resident_number?: string | null
@@ -46,6 +56,13 @@ export interface Database {
           company_address?: string | null
           representative_name?: string | null
           company_size?: 'large' | 'medium' | 'small' | 'startup' | null
+          linkedin_url?: string | null
+          portfolio_url?: string | null
+          available_for_consulting?: boolean | null
+          preferred_regions?: string[] | null
+          preferred_industries?: string[] | null
+          total_overseas_months?: number | null
+          avatar_url?: string | null
           email_verified?: boolean
           phone_verified?: boolean
           status?: 'active' | 'inactive' | 'suspended'
@@ -57,6 +74,7 @@ export interface Database {
           user_type?: 'individual' | 'corporate'
           name?: string
           phone?: string | null
+          nationality?: string | null
           birth_date?: string | null
           gender?: 'M' | 'F' | null
           resident_number?: string | null
@@ -67,9 +85,148 @@ export interface Database {
           company_address?: string | null
           representative_name?: string | null
           company_size?: 'large' | 'medium' | 'small' | 'startup' | null
+          linkedin_url?: string | null
+          portfolio_url?: string | null
+          available_for_consulting?: boolean | null
+          preferred_regions?: string[] | null
+          preferred_industries?: string[] | null
+          total_overseas_months?: number | null
+          avatar_url?: string | null
           email_verified?: boolean
           phone_verified?: boolean
           status?: 'active' | 'inactive' | 'suspended'
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      language_skills: {
+        Row: {
+          id: string
+          user_id: string
+          language: string
+          test_name: string | null
+          score: string | null
+          grade: string | null
+          acquisition_date: string | null
+          certificate_file_path: string | null
+          is_native: boolean | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          language: string
+          test_name?: string | null
+          score?: string | null
+          grade?: string | null
+          acquisition_date?: string | null
+          certificate_file_path?: string | null
+          is_native?: boolean | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          language?: string
+          test_name?: string | null
+          score?: string | null
+          grade?: string | null
+          acquisition_date?: string | null
+          certificate_file_path?: string | null
+          is_native?: boolean | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      certifications: {
+        Row: {
+          id: string
+          user_id: string
+          name: string
+          issuing_organization: string
+          category: string
+          certificate_number: string | null
+          acquisition_date: string
+          expiry_date: string | null
+          certificate_file_path: string | null
+          status: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          name: string
+          issuing_organization: string
+          category: string
+          certificate_number?: string | null
+          acquisition_date: string
+          expiry_date?: string | null
+          certificate_file_path?: string | null
+          status?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          name?: string
+          issuing_organization?: string
+          category?: string
+          certificate_number?: string | null
+          acquisition_date?: string
+          expiry_date?: string | null
+          certificate_file_path?: string | null
+          status?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      educations: {
+        Row: {
+          id: string
+          user_id: string
+          institution_name: string
+          program_name: string
+          program_type: string
+          start_date: string | null
+          end_date: string | null
+          duration_hours: number | null
+          completion_status: string | null
+          certificate_file_path: string | null
+          description: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          institution_name: string
+          program_name: string
+          program_type: string
+          start_date?: string | null
+          end_date?: string | null
+          duration_hours?: number | null
+          completion_status?: string | null
+          certificate_file_path?: string | null
+          description?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          institution_name?: string
+          program_name?: string
+          program_type?: string
+          start_date?: string | null
+          end_date?: string | null
+          duration_hours?: number | null
+          completion_status?: string | null
+          certificate_file_path?: string | null
+          description?: string | null
           created_at?: string
           updated_at?: string
         }

@@ -9,20 +9,45 @@ export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
+  const [isDemoMode, setIsDemoMode] = useState(false)
   const supabase = createSupabaseClient()
 
-  // Supabase 클라이언트가 없으면 빈 객체 반환
+  // 데모 모드 확인 (localStorage)
+  useEffect(() => {
+    try {
+      const demoData = localStorage.getItem('gcl_demo_mode')
+      if (demoData) {
+        const parsed = JSON.parse(demoData)
+        setUser(parsed.user)
+        setProfile(parsed.profile)
+        setIsDemoMode(true)
+        setLoading(false)
+      }
+    } catch {
+      // 데모 데이터 오류 시 무시
+    }
+  }, [])
+
+  // Supabase 클라이언트가 없으면 (데모 모드거나 Supabase 미설정)
   if (!supabase) {
     return {
-      user: null,
-      profile: null,
-      loading: false,
+      user,
+      profile,
+      loading,
+      isDemoMode: !!user,
       signUp: async () => { throw new Error('Supabase not configured') },
       signIn: async () => { throw new Error('Supabase not configured') },
-      signOut: async () => { throw new Error('Supabase not configured') },
+      signOut: async () => {
+        localStorage.removeItem('gcl_demo_mode')
+        setUser(null)
+        setProfile(null)
+      },
       resetPassword: async () => { throw new Error('Supabase not configured') },
       updatePassword: async () => { throw new Error('Supabase not configured') },
-      updateProfile: async () => { throw new Error('Supabase not configured') }
+      updateProfile: async (updates: Partial<UserProfile>) => {
+        setProfile(prev => prev ? { ...prev, ...updates } : null)
+        return { ...profile, ...updates } as UserProfile
+      }
     }
   }
 
@@ -77,6 +102,7 @@ export const useAuth = () => {
     name: string
     user_type: 'individual' | 'corporate'
     phone?: string
+    nationality?: string
   }) => {
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -96,7 +122,8 @@ export const useAuth = () => {
           id: data.user.id,
           name: userData.name,
           user_type: userData.user_type,
-          phone: userData.phone || null
+          phone: userData.phone || null,
+          nationality: userData.nationality || null
         })
 
       if (profileError) throw profileError
@@ -158,6 +185,7 @@ export const useAuth = () => {
     user,
     profile,
     loading,
+    isDemoMode,
     signUp,
     signIn,
     signOut,
